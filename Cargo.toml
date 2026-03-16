@@ -1,0 +1,21 @@
+[package]
+name = "crmimmo_kernel_core"
+version = "0.1.0"
+edition = "2021"
+authors = ["CRM-Immo"]
+description = "Noyau Rust no_std orienté sécurité/rapidité/légèreté (socle 2026)"
+license = "MIT"
+
+[lib]
+name = "kernel"
+path = "src/lib.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
